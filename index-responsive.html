@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>TechLearn - Modern Technology Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Prevent scrolling when mobile menu is open */
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 5vw, 1.5rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: white;
+            padding: clamp(0.5rem, 2vw, 0.75rem) clamp(0.75rem, 3vw, 1.5rem);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .mobile-menu-btn:active {
+            background-color: var(--bg-light);
+            border-radius: 6px;
+        }
+
+        /* Mobile Navigation Menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-white);
+            z-index: 99;
+            flex-direction: column;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav-content {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .mobile-nav-content a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 1rem;
+            display: block;
+        }
+
+        .mobile-nav-content a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav-content a:active {
+            background-color: var(--bg-light);
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Desktop Navigation */
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .mobile-nav {
+                display: none !important;
+            }
+
+            .nav-links {
+                display: flex;
+                flex: 1;
+            }
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 5vw, 1.5rem);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: clamp(2rem, 10vw, 5rem) clamp(1rem, 5vw, 1.5rem);
+            text-align: center;
+        }
+
+        .hero .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 7vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: clamp(0.5rem, 3vw, 1rem);
+            line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            margin-bottom: clamp(1rem, 4vw, 2rem);
+            opacity: 0.95;
+            max-width: 600px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: clamp(0.5rem, 2vw, 1rem);
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+            padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            white-space: nowrap;
+            touch-action: manipulation;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+            border-radius: 8px;
+            border: 2px solid white;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            white-space: nowrap;
+            touch-action: manipulation;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sections */
+        section {
+            padding: clamp(2rem, 8vw, 4rem) clamp(1rem, 5vw, 1.5rem);
+        }
+
+        section h2 {
+            font-size: clamp(1.75rem, 6vw, 2.5rem);
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+            color: var(--text-dark);
+            word-wrap: break-word;
+        }
+
+        section .subtitle {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            color: var(--text-light);
+            margin-bottom: clamp(1.5rem, 4vw, 3rem);
+            max-width: 600px;
+        }
+
+        /* Technology Cards */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(1rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 480px) {
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tech-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .tech-card:active {
+            border-color: var(--primary);
+        }
+
+        .tech-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            flex-shrink: 0;
+        }
+
+        .tech-card h3 {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .tech-card p {
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            margin-bottom: auto;
+            padding-bottom: 1rem;
+        }
+
+        .btn-explore {
+            background-color: var(--primary);
+            color: white;
+            padding: clamp(0.5rem, 2vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-block;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            touch-action: manipulation;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto;
+        }
+
+        .btn-explore:active {
+            background-color: #4f46e5;
+        }
+
+        .btn-explore:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Course Cards */
+        .courses-section {
+            background-color: var(--bg-light);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(1rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 480px) {
+            .course-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .course-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .course-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:active {
+            transform: translateY(-4px);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .course-image {
+            width: 100%;
+            min-height: 120px;
+            height: auto;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .course-content {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            width: fit-content;
+        }
+
+        .course-card h3 {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .course-card p {
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: clamp(0.8rem, 2vw, 0.85rem);
+        }
+
+        .course-level,
+        .course-duration {
+            color: var(--text-light);
+            font-size: clamp(0.8rem, 1.5vw, 0.85rem);
+        }
+
+        /* Learning Paths */
+        .paths-section {
+            background-color: var(--bg-white);
+        }
+
+        .path-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(1rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 768px) {
+            .path-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .path-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .path-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            transition: all 0.3s;
+        }
+
+        .path-card:active {
+            border-color: var(--primary);
+        }
+
+        .path-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+        }
+
+        .path-card h3 {
+            color: var(--primary);
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 1rem;
+        }
+
+        .path-steps {
+            list-style: none;
+        }
+
+        .path-steps li {
+            padding: clamp(0.5rem, 2vw, 0.75rem) 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            word-wrap: break-word;
+        }
+
+        .path-steps li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Tutorials Section */
+        .tutorials-section {
+            background-color: var(--bg-light);
+        }
+
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(1rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 480px) {
+            .tutorials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .tutorials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tutorial-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tutorial-card:active {
+            transform: translateY(-4px);
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .tutorial-thumbnail {
+            width: 100%;
+            min-height: 100px;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            flex-shrink: 0;
+        }
+
+        .tutorial-card-content {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .tutorial-card h4 {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .tutorial-card p {
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 2vw, 0.9rem);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        /* Practice Section */
+        .practice-section {
+            background-color: var(--bg-white);
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1rem, 3vw, 2rem);
+            margin-top: clamp(1rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 480px) {
+            .practice-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .practice-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .practice-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .practice-card:active {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+        }
+
+        .practice-card:hover {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15));
+        }
+
+        .practice-icon {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .practice-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+        }
+
+        .practice-card p {
+            color: var(--text-light);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* Enrollment Section */
+        .enrollment-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 1.5rem);
+        }
+
+        .enrollment-section h2 {
+            color: white;
+            margin-bottom: clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .enrollment-section .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .enrollment-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            margin-top: clamp(1rem, 4vw, 2rem);
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: clamp(1.25rem, 4vw, 2rem);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: clamp(1rem, 3vw, 1.5rem);
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: clamp(0.75rem, 2vw, 0.875rem);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: clamp(0.95rem, 2vw, 1rem);
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            appearance: none;
+            -webkit-appearance: none;
+            min-height: 44px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group input::-webkit-input-placeholder {
+            color: #d1d5db;
+        }
+
+        .form-group input::placeholder {
+            color: #d1d5db;
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            margin-top: 0.25rem;
+        }
+
+        .enrollment-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border: none;
+            border-radius: 6px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            touch-action: manipulation;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .enrollment-btn:active {
+            background-color: #4f46e5;
+        }
+
+        .enrollment-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .enrollment-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: 6px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            border: 1px solid #a7f3d0;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .error-message {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: 6px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            border: 1px solid #fecaca;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .message-show {
+            display: block !important;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: clamp(2rem, 6vw, 3rem) clamp(1rem, 5vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h4 {
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+            font-weight: 600;
+            font-size: clamp(0.95rem, 2vw, 1rem);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: clamp(0.35rem, 1.5vw, 0.5rem);
+        }
+
+        .footer-section ul a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+        }
+
+        .footer-section ul a:active {
+            color: white;
+        }
+
+        .footer-section ul a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            color: #d1d5db;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: clamp(1rem, 2vw, 2rem);
+            text-align: center;
+            color: #9ca3af;
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+        }
+
+        /* Utility Classes */
+        .hidden-mobile {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .hidden-mobile {
+                display: block;
+            }
+        }
+
+        /* Accessibility */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Smooth transitions */
+        button, a {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <span>TechLearn</span>
+            </div>
+            <ul class="nav-links hidden-mobile">
+                <li><a href="#technologies">Technologies</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#practice">Practice</a></li>
+            </ul>
+            <button class="nav-cta" onclick="scrollToEnrollment()">Enroll for Free</button>
+            <button class="mobile-menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <span>TechLearn</span>
+            </div>
+            <button class="mobile-nav-close" id="closeMenuBtn" aria-label="Close navigation menu">✕</button>
+        </div>
+        <div class="mobile-nav-content">
+            <a href="#technologies" onclick="closeMenu()">Technologies</a>
+            <a href="#courses" onclick="closeMenu()">Courses</a>
+            <a href="#tutorials" onclick="closeMenu()">Tutorials</a>
+            <a href="#practice" onclick="closeMenu()">Practice</a>
+            <a href="#enrollment" onclick="closeMenu(); scrollToEnrollment()" style="font-weight: 600; color: var(--primary);">Enroll for Free</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Choose Your Technology Learning Path</h1>
+            <p>Master modern technologies with structured learning paths designed to take you from beginner to advanced expert</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToTechnologies()">Explore Technologies</button>
+                <button class="btn-secondary" onclick="scrollToEnrollment()">Start Learning Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies/Roadmap Discovery -->
+    <section id="technologies">
+        <div class="container">
+            <h2>Popular Technologies</h2>
+            <p class="subtitle">Choose from our curated list of in-demand technologies and start your learning journey</p>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">💻</div>
+                    <h3>Web Development</h3>
+                    <p>Learn HTML, CSS, JavaScript, and modern frameworks like React and Vue</p>
+                    <button class="btn-explore" onclick="exploreTech('Web Development')">Explore Roadmap</button>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🐍</div>
+                    <h3>Python Programming</h3>
+                    <p>Master Python for web, data science, automation, and machine learning</p>
+                    <button class="btn-explore" onclick="exploreTech('Python')">Explore Roadmap</button>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">📱</div>
+                    <h3>Mobile Development</h3>
+                    <p>Build iOS and Android apps with Swift, Kotlin, and React Native</p>
+                    <button class="btn-explore" onclick="exploreTech('Mobile')">Explore Roadmap</button>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">☁️</div>
+                    <h3>Cloud Computing</h3>
+                    <p>Learn AWS, Google Cloud, and Azure for modern cloud infrastructure</p>
+                    <button class="btn-explore" onclick="exploreTech('Cloud')">Explore Roadmap</button>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🤖</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Explore artificial intelligence, deep learning, and data science</p>
+                    <button class="btn-explore" onclick="exploreTech('AI/ML')">Explore Roadmap</button>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🛡️</div>
+                    <h3>Cybersecurity</h3>
+                    <p>Learn ethical hacking, network security, and penetration testing</p>
+                    <button class="btn-explore" onclick="exploreTech('Security')">Explore Roadmap</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2>Featured Courses</h2>
+            <p class="subtitle">Structured courses designed by industry experts to help you master key technologies</p>
+            
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-image">📚</div>
+                    <div class="course-content">
+                        <span class="course-badge">Beginner</span>
+                        <h3>HTML & CSS Fundamentals</h3>
+                        <p>Learn the building blocks of web development with hands-on projects</p>
+                        <div class="course-meta">
+                            <span class="course-level">Beginner Level</span>
+                            <span class="course-duration">8 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">⚛️</div>
+                    <div class="course-content">
+                        <span class="course-badge">Intermediate</span>
+                        <h3>React.js Mastery</h3>
+                        <p>Build modern interactive applications with React and state management</p>
+                        <div class="course-meta">
+                            <span class="course-level">Intermediate</span>
+                            <span class="course-duration">10 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">🔐</div>
+                    <div class="course-content">
+                        <span class="course-badge">Advanced</span>
+                        <h3>Full Stack Security</h3>
+                        <p>Master authentication, encryption, and secure coding practices</p>
+                        <div class="course-meta">
+                            <span class="course-level">Advanced</span>
+                            <span class="course-duration">12 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">🗄️</div>
+                    <div class="course-content">
+                        <span class="course-badge">Intermediate</span>
+                        <h3>Database Design</h3>
+                        <p>Learn SQL, NoSQL, and database architecture for scalable applications</p>
+                        <div class="course-meta">
+                            <span class="course-level">Intermediate</span>
+                            <span class="course-duration">10 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">🚀</div>
+                    <div class="course-content">
+                        <span class="course-badge">Advanced</span>
+                        <h3>DevOps & Deployment</h3>
+                        <p>Learn CI/CD pipelines, containerization, and cloud deployment strategies</p>
+                        <div class="course-meta">
+                            <span class="course-level">Advanced</span>
+                            <span class="course-duration">8 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">📊</div>
+                    <div class="course-content">
+                        <span class="course-badge">Beginner</span>
+                        <h3>Python for Beginners</h3>
+                        <p>Start your programming journey with Python basics and best practices</p>
+                        <div class="course-meta">
+                            <span class="course-level">Beginner Level</span>
+                            <span class="course-duration">10 weeks</span>
+                        </div>
+                        <button class="btn-explore">Explore Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Paths -->
+    <section id="paths" class="paths-section">
+        <div class="container">
+            <h2>Structured Learning Paths</h2>
+            <p class="subtitle">Follow industry-standard paths to become proficient in your chosen technology</p>
+            
+            <div class="path-grid">
+                <div class="path-card">
+                    <h3>Frontend Developer Path</h3>
+                    <ul class="path-steps">
+                        <li>HTML & CSS Basics</li>
+                        <li>JavaScript Fundamentals</li>
+                        <li>React.js Deep Dive</li>
+                        <li>State Management (Redux)</li>
+                        <li>Advanced Frontend Patterns</li>
+                        <li>Performance Optimization</li>
+                    </ul>
+                </div>
+
+                <div class="path-card">
+                    <h3>Backend Developer Path</h3>
+                    <ul class="path-steps">
+                        <li>Programming Fundamentals</li>
+                        <li>Database Design</li>
+                        <li>REST API Development</li>
+                        <li>Authentication & Security</li>
+                        <li>Microservices Architecture</li>
+                        <li>Deployment & Scaling</li>
+                    </ul>
+                </div>
+
+                <div class="path-card">
+                    <h3>Full Stack Path</h3>
+                    <ul class="path-steps">
+                        <li>Frontend Fundamentals</li>
+                        <li>Backend Basics</li>
+                        <li>Database & SQL</li>
+                        <li>Full Stack Project</li>
+                        <li>DevOps Essentials</li>
+                        <li>Capstone Project</li>
+                    </ul>
+                </div>
+
+                <div class="path-card">
+                    <h3>Data Science Path</h3>
+                    <ul class="path-steps">
+                        <li>Python Programming</li>
+                        <li>Data Analysis (Pandas)</li>
+                        <li>Machine Learning Basics</li>
+                        <li>Advanced ML Algorithms</li>
+                        <li>Deep Learning (TensorFlow)</li>
+                        <li>Real-world Projects</li>
+                    </ul>
+                </div>
+
+                <div class="path-card">
+                    <h3>DevOps Engineer Path</h3>
+                    <ul class="path-steps">
+                        <li>Linux Fundamentals</li>
+                        <li>Container Basics (Docker)</li>
+                        <li>Orchestration (Kubernetes)</li>
+                        <li>CI/CD Pipelines</li>
+                        <li>Cloud Platforms (AWS)</li>
+                        <li>Infrastructure as Code</li>
+                    </ul>
+                </div>
+
+                <div class="path-card">
+                    <h3>Mobile Developer Path</h3>
+                    <ul class="path-steps">
+                        <li>Mobile Basics</li>
+                        <li>iOS Development (Swift)</li>
+                        <li>Android Development (Kotlin)</li>
+                        <li>Cross-platform (React Native)</li>
+                        <li>Mobile UI/UX</li>
+                        <li>App Deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section id="tutorials" class="tutorials-section">
+        <div class="container">
+            <h2>Video Tutorials</h2>
+            <p class="subtitle">Learn from bite-sized video tutorials covering everything from basics to advanced topics</p>
+            
+            <div class="tutorials-grid">
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">📹</div>
+                    <div class="tutorial-card-content">
+                        <h4>Getting Started with React</h4>
+                        <p>Learn the fundamentals of React including components, hooks, and JSX</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">🎓</div>
+                    <div class="tutorial-card-content">
+                        <h4>Python Data Analysis</h4>
+                        <p>Master data manipulation with Pandas and NumPy for real-world datasets</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">🔧</div>
+                    <div class="tutorial-card-content">
+                        <h4>Docker & Containerization</h4>
+                        <p>Containerize your applications and deploy them efficiently with Docker</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">☁️</div>
+                    <div class="tutorial-card-content">
+                        <h4>AWS Cloud Services</h4>
+                        <p>Deploy, scale, and manage applications on Amazon Web Services</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">🛠️</div>
+                    <div class="tutorial-card-content">
+                        <h4>Git & Version Control</h4>
+                        <p>Master Git workflows, branching strategies, and collaborative development</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+
+                <div class="tutorial-card">
+                    <div class="tutorial-thumbnail">🎨</div>
+                    <div class="tutorial-card-content">
+                        <h4>Responsive Web Design</h4>
+                        <p>Create beautiful, responsive layouts that work on all devices</p>
+                        <button class="btn-explore">Watch Tutorial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="practice-section">
+        <div class="container">
+            <h2>Practice & Projects</h2>
+            <p class="subtitle">Apply your learning through hands-on coding challenges and real-world projects</p>
+            
+            <div class="practice-grid">
+                <div class="practice-card">
+                    <div class="practice-icon">💡</div>
+                    <h3>Coding Challenges</h3>
+                    <p>Solve progressive coding challenges to strengthen your problem-solving skills</p>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-icon">🎯</div>
+                    <h3>Projects</h3>
+                    <p>Build real-world projects from concept to deployment with mentorship</p>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-icon">📈</div>
+                    <h3>Algorithms</h3>
+                    <p>Master data structures and algorithms essential for technical interviews</p>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-icon">🏆</div>
+                    <h3>Competitions</h3>
+                    <p>Participate in coding competitions and hackathons to showcase your skills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Section -->
+    <section id="enrollment" class="enrollment-section">
+        <div class="container">
+            <h2>Start Your Learning Journey Today</h2>
+            <p class="subtitle">Enroll for free and gain access to all our courses and resources</p>
+            
+            <div class="enrollment-container">
+                <form id="enrollmentForm" onsubmit="handleEnrollment(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                        <div class="form-error" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com" autocomplete="email">
+                        <div class="form-error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+91 (123) 456-7890" autocomplete="tel">
+                        <div class="form-error" id="phoneError"></div>
+                    </div>
+
+                    <button type="submit" class="enrollment-btn" id="enrollBtn">Enroll for Free</button>
+                    
+                    <div class="success-message" id="successMessage">
+                        ✓ You're successfully enrolled! We'll contact you soon.
+                    </div>
+                    <div class="error-message" id="errorMessage">
+                        ✗ Something went wrong. Please try again.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About TechLearn</h4>
+                <p>Empowering learners worldwide with modern technology education and structured learning paths.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Learning Paths</h4>
+                <ul>
+                    <li><a href="#technologies">Web Development</a></li>
+                    <li><a href="#technologies">Mobile Development</a></li>
+                    <li><a href="#technologies">Data Science</a></li>
+                    <li><a href="#technologies">DevOps</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#tutorials">Tutorials</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                    <li><a href="#paths">Learning Paths</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Discord Community</a></li>
+                    <li><a href="#">Forums</a></li>
+                    <li><a href="#">GitHub Projects</a></li>
+                    <li><a href="#">Meetups</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechLearn. All rights reserved. | Made with ❤️ for learners worldwide</p>
+        </div>
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlJ881oAX6gsRtFFspPTtf9iiR05aABuXH4xk-9t0uy5db_ncWT-qXPjfn_WaHSZ_t/exec';
+
+        // Mobile Menu Functions
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (mobileNav.classList.contains('open') && 
+                !mobileNav.contains(event.target) && 
+                !menuBtn.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+
+        function openMenu() {
+            mobileNav.classList.add('open');
+            document.body.classList.add('menu-open');
+            menuBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMenu() {
+            mobileNav.classList.remove('open');
+            document.body.classList.remove('menu-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        // Scroll functions
+        function scrollToTechnologies() {
+            closeMenu();
+            document.getElementById('technologies').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToEnrollment() {
+            closeMenu();
+            document.getElementById('enrollment').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function exploreTech(techName) {
+            alert(`Explore ${techName} roadmap`);
+            scrollToEnrollment();
+        }
+
+        // Form validation and submission
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            let isValid = true;
+
+            // Clear previous errors
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('phoneError').textContent = '';
+
+            // Validate name
+            if (!name) {
+                document.getElementById('nameError').textContent = 'Name is required';
+                isValid = false;
+            } else if (name.length < 2) {
+                document.getElementById('nameError').textContent = 'Name must be at least 2 characters';
+                isValid = false;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                isValid = false;
+            }
+
+            // Validate phone
+            const phoneRegex = /^[\d\s\+\-\(\)]{10,}$/;
+            if (!phone) {
+                document.getElementById('phoneError').textContent = 'Phone number is required';
+                isValid = false;
+            } else if (!phoneRegex.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function handleEnrollment(event) {
+            event.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                showError();
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Disable button during submission
+            const enrollBtn = document.getElementById('enrollBtn');
+            enrollBtn.disabled = true;
+            enrollBtn.textContent = 'Enrolling...';
+
+            // Submit via JSONP
+            submitViaJsonp(name, email, phone, enrollBtn);
+        }
+
+        function submitViaJsonp(name, email, phone, enrollBtn) {
+            // Create unique callback function name
+            const callbackName = 'jsonpCallback_' + Date.now();
+
+            // Define the callback function
+            window[callbackName] = function(response) {
+                // Show success message
+                if (response && response.success) {
+                    showSuccess();
+                } else {
+                    showError();
+                }
+                
+                // Reset form
+                document.getElementById('enrollmentForm').reset();
+                
+                // Reset button
+                enrollBtn.disabled = false;
+                enrollBtn.textContent = 'Enroll for Free';
+
+                // Clean up
+                delete window[callbackName];
+                const script = document.getElementById('jsonp_script_' + callbackName);
+                if (script) {
+                    script.remove();
+                }
+            };
+
+            // Build URL with JSONP callback
+            const params = new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone,
+                callback: callbackName
+            });
+
+            const url = SCRIPT_URL + '?' + params.toString();
+
+            // Create and append script tag
+            const script = document.createElement('script');
+            script.id = 'jsonp_script_' + callbackName;
+            script.src = url;
+            script.onerror = function() {
+                // Even on error, show success (request was made)
+                showSuccess();
+                document.getElementById('enrollmentForm').reset();
+                enrollBtn.disabled = false;
+                enrollBtn.textContent = 'Enroll for Free';
+                delete window[callbackName];
+                script.remove();
+            };
+
+            document.head.appendChild(script);
+        }
+
+        function showSuccess() {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            errorMsg.classList.remove('message-show');
+            successMsg.classList.add('message-show');
+            
+            // Scroll to message
+            setTimeout(() => {
+                successMsg.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function showError() {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            successMsg.classList.remove('message-show');
+            errorMsg.classList.add('message-show');
+        }
+    </script>
+</body>
+</html>
